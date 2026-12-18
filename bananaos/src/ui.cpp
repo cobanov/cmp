@@ -264,7 +264,7 @@ void draw_library(App *a, SDL_Renderer *renderer, Covers &covers) {
         bool intro = a->page == HOME && a->initial_home;
         text("A   Select       B   Back       Select   Settings", 512, intro ? 647 : 680, 24, GRAY, 908, true);
         if (intro)
-            text("github.com/cobanov/cmp", 512, 714, 26, ICE, 908, true);
+            text("github.com/cobanov/cmp", 512, 727, 17, 0x777b83, 908, true);
     }
 }
 

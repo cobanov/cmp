@@ -56,9 +56,8 @@ for screen in ('home','brand'):
     assert len(set(data[122:]))>16
     if screen == 'brand':
         start = struct.unpack_from('<I', data, 10)[0]
-        footer = data[start + 18*640*4:start + 49*640*4]
-        # Scaling to 640 px blends the blue glyph edges into the black background.
-        ink = sum(b > 160 and b > 2*r for b,r in zip(footer[::4],footer[2::4]))
-        assert ink > 300, 'Missing repository URL'
+        footer = data[start:start + 42*640*4:4]
+        # Small, muted text should survive scaling without becoming a bright callout.
+        assert 200 < sum(b > 60 for b in footer) < 450 and max(footer) <= 135, 'Check repository URL'
 print('PASS: small-panel home and brand')
 PYEND
