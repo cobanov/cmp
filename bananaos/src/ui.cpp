@@ -259,9 +259,10 @@ void draw_library(App *a, SDL_Renderer *renderer, Covers &covers) {
              "     ·     " + quantity(a->lib.count() - videos(a), "track"),
          512, 533, 28, GRAY, 960, true);
     if (a->index >= 0 && a->music)
-        text(string(a->paused ? "Paused" : "Playing") + "   ·   " + a->title, 512, 680, 26, ICE, 908, true);
+        text(string(a->paused ? "Paused" : "Playing") + "   ·   " + a->title, 512, 647, 26, ICE, 908, true);
     else
-        text("A   Select       B   Back       Select   Settings", 512, 680, 24, GRAY, 908, true);
+        text("A   Select       B   Back       Select   Settings", 512, 647, 24, GRAY, 908, true);
+    text("github.com/cobanov/cmp", 512, 714, 26, ICE, 908, true);
 }
 
 // The same layout pass emits both the painted controls and their touch targets.
