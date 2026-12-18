@@ -40,4 +40,10 @@ check("home", [((36,104,988,218),"102944",76000),
                ((36,450,988,584),"1c1c1e",85000)])
 check("subs", [((34,104,990,340),"102944",46000)])
 check("songs", [((34,194,990,281),"102944",52000)])
-print("PASS: eleven fresh captures including home, subtitles and covers")
+check("background", [((50, 658, 974, 696), "63b6ff", 250)])
+for name in ("return", "background"):
+    bmp = Path(f"build/{name}.bmp").read_bytes()
+    offset = struct.unpack_from("<I", bmp, 10)[0]
+    if any(bmp[offset:offset + 4096 * 68:4]):
+        raise ValueError(f"{name}: expected an empty footer below the controls or track")
+print("PASS: thirteen fresh captures including the startup-only repository URL")

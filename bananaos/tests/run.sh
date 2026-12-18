@@ -4,7 +4,7 @@ d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 export CMP_STATE="$d/state" CMP_AO=null SDL_VIDEODRIVER=dummy
 mkdir "$CMP_STATE"
-rm -f build/brand.bmp build/home.bmp build/subs.bmp build/songs.bmp build/top.bmp build/remote.bmp build/browser.bmp build/settings.bmp build/flow.bmp build/queue.bmp build/music.bmp
+rm -f build/return.bmp build/background.bmp build/brand.bmp build/home.bmp build/subs.bmp build/songs.bmp build/top.bmp build/remote.bmp build/browser.bmp build/settings.bmp build/flow.bmp build/queue.bmp build/music.bmp
 sh tests/media.sh "$d/sample"
 touch "$d/file"
 if CMP_STATE="$d/file" build/cmp "$d/sample" 2>"$d/error"; then exit 1; fi

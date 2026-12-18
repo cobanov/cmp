@@ -142,6 +142,7 @@ void load(App *a, int i) {
     a->index = i;
     a->pending = 0;
     *static_cast<View *>(a) = View{};
+    a->initial_home = false;
     a->page = REMOTE;
     a->music = a->lib.item[i].music;
     if (a->music)

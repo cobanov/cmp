@@ -165,6 +165,7 @@ void swipe_album(App *a, int delta) {
     a->dirty = true;
 }
 void open_page(App *a, Page page, string path, int selected) {
+    a->initial_home = false;
     a->history.push_back(std::move(static_cast<View &>(*a)));
     static_cast<View &>(*a) = View{};
     a->page = page;

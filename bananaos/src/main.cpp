@@ -151,6 +151,10 @@ int main(int argc, char **argv) try {
         shot(&top, "build/brand.bmp");
         draw_controls(&a, bot.r);
         shot(&bot, "build/home.bmp");
+        open_page(&a, EXIT);
+        back(&a);
+        draw_library(&a, top.r, covers);
+        shot(&top, "build/return.bmp");
         return 0;
     }
     std::unique_ptr<SDL_Texture, decltype(&SDL_DestroyTexture)> video(nullptr, SDL_DestroyTexture);
@@ -292,6 +296,10 @@ int main(int argc, char **argv) try {
                 draw_controls(&a, bot.r);
                 shot(&bot, "build/songs.bmp");
                 back(&a);
+                back(&a);
+                draw_library(&a, top.r, covers);
+                shot(&top, "build/background.bmp");
+                open_page(&a, REMOTE);
             } else {
                 open_page(&a, SUBS);
                 draw_controls(&a, bot.r);

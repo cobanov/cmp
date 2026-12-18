@@ -112,6 +112,7 @@ struct App : View {
     int generation{}, load_id{}, index = -1, pending{}, album_index{}, flow_target{};
     double undo_pos = -1;
     uint64_t undo_until{};
+    bool initial_home = true;
     bool pause_on_load{}, hint_seen = false;
     int preferred_audio{}, preferred_sub{};
     double flow_from{}, flow_pos{};
