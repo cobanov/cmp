@@ -1,3 +1,13 @@
+# CMP for BananaOS
+
+[Open the BananaOS player and build guide](bananaos/README.md) · [BananaOS 0.1.0](https://github.com/cobanov/cmp/releases/tag/banana-v0.1.0) · [ROCKNIX main branch](https://github.com/cobanov/cmp/tree/main)
+
+The native dual-screen player lives in `bananaos/`. Install it from BananaOS Store when listed, then choose Apps → CMP. The original ROCKNIX project is preserved below.
+
+![CMP Pulse](bananaos/docs/brand.png)
+
+---
+
 <div align="center">
 
 <h1>CMP</h1>

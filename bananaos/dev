@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+docker image inspect cmp-cxx20-covers >/dev/null 2>&1 || docker build --platform linux/arm64 -t cmp-cxx20-covers .
+exec docker run --platform linux/arm64 --rm -v "$PWD:/src" -e CMP_AO=null -e SDL_VIDEODRIVER=dummy -e CMP_STATE=/tmp/cmp cmp-cxx20-covers "$@"
